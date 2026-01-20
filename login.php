@@ -26,7 +26,7 @@
           <div class="alert alert-danger" role="alert">
             <?= htmlspecialchars($_GET['error']); ?>
           </div>
-        <?php } ?>
+      <?php } ?>
       
       
 

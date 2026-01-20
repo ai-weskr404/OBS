@@ -3,16 +3,20 @@ session_start();
 
 if (isset($_SESSION['user_id']) && isset($_SESSION['user_email'])) {
 
+#DB connection file
 include "db_conn.php";
 
 #Book helper
 include "php/func-book.php";
+$books = get_all_books($conn);
 
 #Author Hlper
 include "php/func-author.php";
+$authors = get_all_authors($conn);
 
 #Category Helper
 include "php/func-category.php";
+$categories = get_all_categories($conn);
 
 $books = get_all_books($conn);
 $authors = get_all_authors($conn);
@@ -38,7 +42,7 @@ BOOTSTRAP NAVBAR
 <div class="container">
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
-      <a class="navbar-brand" href="admin">ADMIN | OBS</a>
+      <a class="navbar-brand" href="admin.php">ADMIN | OBS</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
       </button>
@@ -48,10 +52,13 @@ BOOTSTRAP NAVBAR
             <a class="nav-link" aria-current="page" href="index.php">Store</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">Add Book</a>
+            <a class="nav-link" href="add-book.php">Add Book</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">Add Category</a>
+            <a class="nav-link" href="add-category.php">Add Category</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="add-author.php">Add Author</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href="logout.php">Logout</a>
