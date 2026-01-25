@@ -1,0 +1,3 @@
+storage ng mga ebooks na iuupload palang.
+
+iba si OBS/uploads folder since ginagamit siya ng app mismo.

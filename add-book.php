@@ -14,6 +14,30 @@ if (isset($_SESSION['user_id']) && isset($_SESSION['user_email'])) {
     include "php/func-category.php";
     $categories = get_all_categories($conn);
 
+    if (isset($_GET['title'])) {
+        $title = $_GET['title'];
+    } else {
+        $title = "";
+    }
+
+    if (isset($_GET['desc'])) {
+        $desc = $_GET['desc'];
+    } else {
+        $desc = "";
+    }
+
+    if (isset($_GET['category_id'])) {
+        $category_id = $_GET['category_id'];
+    } else {
+        $category_id = 0;
+    }
+
+    if (isset($_GET['author_id'])) {
+        $author_id = $_GET['author_id'];
+    } else {
+        $author_id = 0;
+    }
+
 
 ?>
 
@@ -62,7 +86,7 @@ BOOTSTRAP NAVBAR
         </nav>
     <form action="php/add-book.php"
             method="post"
-            enctypte="multipart/form-data"
+            enctype="multipart/form-data"
             class="shadow p-4 rounded mt-5"
             style="width:90%; max-width: 50rem;">
 
@@ -85,6 +109,7 @@ BOOTSTRAP NAVBAR
             <label class="form-label">Book Title</label>
             <input type="text" 
                     class="form-control"
+                    value="<?=$title?>"
                     name="book_title">
         </div>
 
@@ -92,6 +117,7 @@ BOOTSTRAP NAVBAR
             <label class="form-label">Book Description</label>
             <input type="text" 
                     class="form-control"
+                    value="<?=$desc?>"
                     name="book_description">
         </div> 
 
@@ -100,15 +126,19 @@ BOOTSTRAP NAVBAR
             <select name="book_author"
                 class="form-control">
                 <option value="0">Select author</option>
-                <?php 
-                if ($authors == 0) {
+                <?php if ($authors == 0) {
                     #do nothing
                 }else{
                     foreach ($authors as $author) { ?>
+                    <?php if ($author_id == $author['id']) { ?>
+                        <option selected value="<?=$author['id']?>">
+                            <?=$author['name']?>
+                        </option>
+                    <?php }else{ ?>
                         <option value="<?=$author['id']?>">
                             <?=$author['name']?>
                         </option>
-                <?php } }?>
+                <?php } } }?>
             </select>
         </div> 
 
@@ -123,10 +153,15 @@ BOOTSTRAP NAVBAR
                     #do nothing
                 }else{
                     foreach ($categories as $category) { ?>
+                    <?php if ($category_id == $category['id']) { ?>
+                        <option selected value="<?=$category['id']?>">
+                            <?=$category['name']?>
+                        </option>
+                    <?php }else{ ?>
                         <option value="<?=$category['id']?>">
                             <?=$category['name']?>
                         </option>
-                <?php } }?>
+                <?php } } }?>
             </select>
         </div>
 
