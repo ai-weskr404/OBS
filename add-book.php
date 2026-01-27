@@ -3,14 +3,14 @@ session_start();
 
 if (isset($_SESSION['user_id']) && isset($_SESSION['user_email'])) {
 
-    #DB connection file
+    # DB connection file
     include "db_conn.php";
 
-    #Author Hlper
+    # Author Hlper
     include "php/func-author.php";
     $authors = get_all_authors($conn);
 
-    #Category Helper
+    # Category Helper
     include "php/func-category.php";
     $categories = get_all_categories($conn);
 

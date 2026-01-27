@@ -135,8 +135,8 @@ BOOTSTRAP NAVBAR
       </td>
 
       <td>
-        <a href="#" class="btn btn-warning">Edit</a>
-        <a href="#" class="btn btn-danger">Delete</a>
+        <a href="edit-author.php?id=<?=$author['id']?>" class="btn btn-warning">Edit</a>
+        <a href="php/delete-book.php?id=<?=$book['id']?>" class="btn btn-danger">Delete</a>
       </td>
     </tr>
     <?php } ?>
